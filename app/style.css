@@ -1,0 +1,199 @@
+/* Statistik Indonesia — an original editorial design: warm paper, deep navy,
+   flag red for the numbers that matter. System fonts only; nothing loads
+   over the network. */
+
+:root {
+  --ink: #1c2333;
+  --navy: #1b2a4a;
+  --red: #c8102e;
+  --teal: #0e7c6b;
+  --amber: #b7791f;
+  --paper: #faf7f2;
+  --card: #ffffff;
+  --line: #e3ddd2;
+  --muted: #5c6470;
+  --serif: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  --sans: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.masthead { background: var(--navy); color: #fff; }
+.masthead-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 22px 20px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.brand span { color: #f2b8c0; }
+.tagline { margin: 0; font-size: 13px; color: #c8d0e0; }
+
+.nav {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px 14px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: #dfe5ef;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.nav a.active { background: var(--red); color: #fff; }
+
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 6px 0 12px;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  padding-top: 6px;
+}
+.lede { font-size: 18px; color: #333a48; max-width: 720px; }
+.meta { font-size: 13px; color: var(--muted); }
+
+.hero { border-bottom: 3px solid var(--red); padding-bottom: 20px; margin-bottom: 24px; }
+.kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 8px;
+  padding: 16px 16px 14px;
+}
+.card-value {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy);
+}
+.card-label { font-size: 14px; margin-top: 6px; }
+.card-source { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 22px 12px;
+  margin: 22px 0;
+}
+.block svg { display: block; margin: 8px 0 4px; }
+.source { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.note { font-size: 13px; color: var(--muted); }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 15px;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+table.data th { background: #f3efe7; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+table.data td:last-child, table.data th:last-child { text-align: right; }
+table.data td { font-family: var(--mono); font-size: 14px; }
+table.data td:first-child { font-family: var(--sans); font-size: 15px; }
+table.data tbody tr:hover { background: #fdf6ec; }
+
+.controls {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 14px 0;
+}
+.controls label { font-size: 14px; font-weight: 600; display: grid; gap: 6px; }
+.controls input, .controls select {
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 12px;
+  border: 1px solid #c9c2b2;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 220px;
+}
+.controls input:focus, .controls select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.cta { font-size: 17px; }
+a { color: var(--teal); }
+a:hover { color: var(--red); }
+
+footer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px 36px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+footer p { margin: 12px 0; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+  .masthead-inner { padding-top: 16px; }
+  .brand { font-size: 21px; }
+  .nav a { padding: 7px 10px; font-size: 14px; }
+  .block { padding: 16px 14px 8px; }
+  .card-value { font-size: 25px; }
+  .controls input, .controls select { min-width: 0; width: 100%; }
+  .controls label { width: 100%; }
+  table.data { font-size: 13px; }
+}
